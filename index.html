@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6fb">
+    <title>Мои задачи</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="Мои задачи — главная">
+                <span class="brand-mark" aria-hidden="true">✓</span>
+                <span>Мои задачи</span>
+            </a>
+            <span class="save-status" id="saveStatus" role="status" aria-live="polite">
+                Сохранение в этом браузере
+            </span>
+        </header>
+
+        <section class="welcome" aria-labelledby="pageTitle">
+            <p class="eyebrow" id="today"></p>
+            <h1 id="pageTitle">Планы становятся делами.</h1>
+            <p class="subtitle">Добавьте задачу — и двигайтесь вперёд шаг за шагом.</p>
+        </section>
+
+        <section class="overview" aria-label="Статистика задач">
+            <div class="overview-copy">
+                <span class="overview-label">Ваш прогресс</span>
+                <strong><span id="completedCount">0</span> из <span id="totalCount">0</span> выполнено</strong>
+                <div class="progress-track" role="progressbar" aria-label="Выполненные задачи"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+                    <span id="progressFill"></span>
+                </div>
+            </div>
+            <div class="remaining">
+                <span class="remaining-number" id="remainingCount">0</span>
+                <span>осталось</span>
+            </div>
+        </section>
+
+        <section class="tasks-panel" aria-label="Список задач">
+            <form class="add-form" id="taskForm">
+                <div class="form-fields">
+                    <label class="sr-only" for="taskInput">Новая задача</label>
+                    <input id="taskInput" name="task" type="text" maxlength="160"
+                           placeholder="Например, подготовиться к экзамену" autocomplete="off" required>
+                    <div class="reminder-settings">
+                        <div class="field-group">
+                            <label for="reminderText">Текст напоминания</label>
+                            <input id="reminderText" type="text" maxlength="80" value="Готовься">
+                        </div>
+                        <div class="field-group">
+                            <label for="deadlineInput">Срок выполнения</label>
+                            <input id="deadlineInput" type="datetime-local" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="reminderLead">Напомнить</label>
+                            <select id="reminderLead">
+                                <option value="0">В срок</option>
+                                <option value="1">За 1 день</option>
+                                <option value="7" selected>За 1 неделю</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <button class="add-button" type="submit">
+                    <span aria-hidden="true">+</span>
+                    <span>Добавить</span>
+                </button>
+            </form>
+
+            <div class="list-toolbar">
+                <div class="filters" role="group" aria-label="Фильтр задач">
+                    <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">
+                        Все <span class="filter-count" id="allCount">0</span>
+                    </button>
+                    <button class="filter" type="button" data-filter="active" aria-pressed="false">
+                        В работе <span class="filter-count" id="activeCount">0</span>
+                    </button>
+                    <button class="filter" type="button" data-filter="completed" aria-pressed="false">
+                        Готово <span class="filter-count" id="doneCount">0</span>
+                    </button>
+                </div>
+                <button class="clear-button" id="clearCompleted" type="button" hidden>
+                    Удалить выполненные
+                </button>
+            </div>
+
+            <ul class="task-list" id="taskList"></ul>
+            <div class="empty-state" id="emptyState">
+                <span class="empty-icon" aria-hidden="true">✦</span>
+                <strong id="emptyTitle">Пока всё чисто</strong>
+                <span id="emptyMessage">Добавьте первую задачу выше.</span>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <span>Ваш список хранится только в этом браузере.</span>
+            <span>Начните с малого — и продолжайте.</span>
+        </footer>
+        <div class="notice" id="notice" role="alert" hidden></div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
